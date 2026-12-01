@@ -1875,6 +1875,11 @@
           const clean = value => value.replace(/[\\/:*?"<>|]/g, "-").trim();
           return clean(r(row.serial).replace(/[.।]+$/, "")) + "." + clean(l(m(row.rawCase).caseNo).replace(/\s*-\s*/g,"-"));
         }
+        function orderDownloadName(row) {
+          const subject = (row.subject || "").replace(/\s+/g, " ").trim()
+            .replace(/[\\/:*?"<>|\u0000-\u001f]/g, "-").replace(/[. ]+$/, "");
+          return orderName(row) + (subject ? "." + subject : "");
+        }
         function draftKey(row) {
           const parts = _(row);
           return "readymadeorders:CourtOrder:v1:" + (parts.date && parts.serial ? parts.stem : c(m(row.rawCase).caseNo) || "case");
@@ -2027,7 +2032,7 @@
                   .trim() + "\n",
               t = new Blob(["\ufeff", e], { type: "text/plain;charset=utf-8" }),
               n = document.createElement("a"),
-              filename = orderName(T) + ".txt";
+              filename = orderDownloadName(T) + ".txt";
             ((n.href = URL.createObjectURL(t)),
               (n.download = filename),
               n.click(),
@@ -2041,7 +2046,7 @@
             r(w.innerText || w.textContent) || oe(false);
             const body = draftDocxBlocks(w).map(block => block.wordXml).join("");
             const section = documentSectionXml(["फैसला","कसूर_सजाय"].includes(g.value));
-            downloadWord(body, section, Math.round(2 * Number(w.dataset.cobFontSize || 13)), orderName(T));
+            downloadWord(body, section, Math.round(2 * Number(w.dataset.cobFontSize || 13)), orderDownloadName(T));
             te(b.querySelector("#cobDocx"), "Downloaded", true);
           }),
           g.addEventListener("change", function () {

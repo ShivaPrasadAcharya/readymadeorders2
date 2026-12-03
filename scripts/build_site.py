@@ -29,6 +29,17 @@ def build():
     for path in SOURCE.iterdir():
         if path.is_file() and path.suffix in {".html", ".js", ".css", ".txt", ".json"}:
             shutil.copyfile(path, OUTPUT / path.name)
+    jurisdiction_texts = {
+        path.stem[2:]: path.read_text(encoding="utf-8-sig").strip()
+        for path in sorted(SOURCE.glob("J_*.txt")) if path.stem[2:]
+    }
+    runtime = OUTPUT / "cause-list-runtime.js"
+    start = "/* J_FILES_BEGIN */"
+    end = "/* J_FILES_END */"
+    before, catalog = runtime.read_text(encoding="utf-8").split(start)
+    _, after = catalog.split(end)
+    runtime.write_text(before + start + " " + json.dumps(jurisdiction_texts, ensure_ascii=False)
+                       + " " + end + after, encoding="utf-8")
     for name in ("order", "inputs", "assets"):
         if (SOURCE / name).is_dir():
             shutil.copytree(SOURCE / name, OUTPUT / name)

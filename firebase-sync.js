@@ -1722,7 +1722,70 @@
           submit,
           compare,
         ].filter(Boolean);
-        actions.append(...orderedActions);
+        const save = actions.querySelector("#cobSave");
+        const docx = actions.querySelector("#cobDocx");
+        const toggle = actionButton(
+          "More preview actions",
+          "cob-side-menu-button",
+          '<path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h18v2H3z"/>'
+        );
+
+        const popup = document.createElement("div");
+        popup.id = "cobSideActionsPopup";
+        popup.setAttribute("popover", "auto");
+        popup.setAttribute("role", "group");
+        popup.setAttribute("aria-label", "More preview actions");
+        popup.style.cssText = [
+          "position:fixed", "inset:auto", "margin:0", "padding:8px",
+          "box-sizing:border-box", "border:1px solid #bdb5ad",
+          "border-radius:12px", "background:#fff",
+          "box-shadow:0 6px 24px rgba(0,0,0,.24)",
+          "max-height:calc(100vh - 16px)", "overflow:auto"
+        ].join(";");
+
+        const grid = document.createElement("div");
+        grid.style.cssText = "display:grid;grid-template-columns:repeat(2,auto);gap:6px";
+        popup.append(grid);
+
+        // Move the actual buttons so their existing click handlers stay attached.
+        orderedActions.forEach((button) => {
+          if (button !== save && button !== docx) grid.append(button);
+        });
+
+        toggle.setAttribute("popovertarget", popup.id);
+        toggle.setAttribute("aria-controls", popup.id);
+        toggle.setAttribute("aria-expanded", "false");
+        actions.append(toggle, save, docx, popup);
+
+        function positionPopup() {
+          if (!popup.matches(":popover-open")) return;
+          const anchor = toggle.getBoundingClientRect();
+          const width = popup.offsetWidth;
+          const height = popup.offsetHeight;
+          const viewport = document.documentElement;
+          const left = anchor.left >= width + 16
+            ? anchor.left - width - 8
+            : anchor.right + 8;
+          popup.style.left = Math.max(8, Math.min(left, viewport.clientWidth - width - 8)) + "px";
+          popup.style.top = Math.max(8, Math.min(anchor.top, viewport.clientHeight - height - 8)) + "px";
+        }
+
+        toggle.addEventListener("mousedown", (event) => event.preventDefault());
+        popup.addEventListener("toggle", () => {
+          const open = popup.matches(":popover-open");
+          toggle.setAttribute("aria-expanded", String(open));
+          if (open) {
+            positionPopup();
+            window.addEventListener("resize", positionPopup);
+          } else {
+            window.removeEventListener("resize", positionPopup);
+          }
+        });
+        popup.addEventListener("click", (event) => {
+          if (event.target.closest("button") && popup.matches(":popover-open")) {
+            popup.hidePopover();
+          }
+        });
       });
   }
   function currentPreviewPayload(button) {

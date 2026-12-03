@@ -145,7 +145,7 @@
           b = document.createElement("div");
         ((b.className = "cob-backdrop"),
           (b.innerHTML =
-            '<section class="cob-modal" role="dialog" aria-modal="true" aria-labelledby="cobTitle"><header class="cob-head"><h2 id="cobTitle">नेपाली अदालती आदेश/फैसला</h2><div class="cob-import-actions"><button type="button" id="cobBahas" class="cob-btn cob-bahas-link" aria-haspopup="dialog">⚖ बहससहित</button><select id="cobJurisdiction" class="cob-btn" aria-label="क्षेत्राधिकारसहित"><option value="">क्षेत्राधिकारसहित</option></select><button type="button" id="cobAdesh" class="cob-btn cob-adesh-link" aria-haspopup="dialog">📄 आदेशसहित</button><a id="cobAddFiles" class="cob-btn" href="https://github.com/ShivaPrasadAcharya/readymadeorders2/upload/main" target="_blank" rel="noopener noreferrer">Add files</a></div><button class="cob-close" type="button" aria-label="बन्द गर्नुहोस्">×</button></header><div class="cob-body"><div class="cob-controls"><div class="cob-field"><label for="cobType">कागजातको प्रकार</label><select id="cobType"><option>आदेश</option><option>अन्तिम आदेश</option><option>फैसला</option><option>कसूर ठहर</option><option>कसूर_सजाय</option></select></div><div class="cob-field"><label for="cobVersusLayout">विरुद्ध खण्ड</label><select id="cobVersusLayout"><option value="leader">ट्याब लिडरसहित</option><option value="stacked">ट्याब लिडरबिना</option></select></div><div class="cob-field"><label for="cobJudge">श्रीमान्</label><select id="cobJudge"></select></div><div class="cob-field cob-wide"><label for="cobPartyStatus">पक्षहरूको हैसियत</label><div class="cob-party-control"><select id="cobPartyStatus"><option value="वादी|प्रतिवादी">वादी, प्रतिवादी</option><option value="निवेदक|विपक्षी">निवेदक, विपक्षी</option><option value="पुनरावेदक|प्रत्यर्थी">पुनरावेदक, प्रत्यर्थी</option><option value="निवेदक/वादी|विपक्षी/प्रतिवादी">निवेदक/वादी, विपक्षी/प्रतिवादी</option><option value="निवेदक/प्रतिवादी|विपक्षी/वादी">निवेदक/प्रतिवादी, विपक्षी/वादी</option><option value="निवेदक/वादी|विपक्षी">निवेदक/वादी, विपक्षी</option><option value="निवेदक/प्रतिवादी|विपक्षी">निवेदक/प्रतिवादी, विपक्षी</option><option value="निवेदक|विपक्षी/वादी">निवेदक, विपक्षी/वादी</option><option value="निवेदक|विपक्षी/प्रतिवादी">निवेदक, विपक्षी/प्रतिवादी</option><option value="पुनरावेदक/वादी|प्रत्यर्थी/प्रतिवादी">पुनरावेदक/वादी, प्रत्यर्थी/प्रतिवादी</option><option value="पुनरावेदक/प्रतिवादी|प्रत्यर्थी/वादी">पुनरावेदक/प्रतिवादी, प्रत्यर्थी/वादी</option></select><button type="button" class="cob-reverse" id="cobReverse" data-active="0" aria-pressed="false"><span>Reverse</span><span class="cob-reverse-mark" id="cobReverseMark" aria-hidden="true">✕</span></button></div></div><div class="cob-summary" id="cobSummary" aria-label="मुद्दाको स्वतः प्राप्त विवरण"></div><div class="cob-field cob-wide"><label for="cobRemarks">कैफियत</label><textarea id="cobRemarks" placeholder="आदेश वा फैसलाको व्यहोरा यहाँ लेख्नुहोस्"></textarea></div></div><p class="cob-note">मुद्दाको विवरण source row बाट स्वतः लिइन्छ। कैफियत मात्र सम्पादनयोग्य content field हो।</p><div class="cob-actions"><button type="button" class="cob-btn cob-primary" id="cobGenerate">मस्यौदा तयार गर्नुहोस्</button><button type="button" class="cob-btn" id="cobTools">Tools</button><button type="button" class="cob-btn" id="cobSave">सुरक्षित गर्नुहोस्</button><button type="button" class="cob-btn" id="cobCopy">Copy</button><button type="button" class="cob-btn" id="cobDocx">Download .docx</button><button type="button" class="cob-btn" id="cobPrint">Print</button><span class="cob-save-status" id="cobSaveStatus" role="status" aria-live="polite"></span></div><aside class="cob-tools-panel" id="cobToolsPanel" aria-label="Preview formatting tools" hidden><div class="cob-tools-head"><strong>Preview Tools</strong><button type="button" class="cob-tools-close" aria-label="Tools बन्द गर्नुहोस्">×</button></div><p class="cob-tools-help">Cursor राख्नुहोस् वा line/paragraph छान्नुहोस्। Ascend/Descend ले bullet नहटाई indent मात्र बदल्छ।</p><div class="cob-tools-grid"><button type="button" data-cob-tool="tab-remove" title="Tab घटाई माथिल्लो indent level मा लैजानुहोस्">← Ascend indent</button><button type="button" data-cob-tool="tab-add" title="Tab थपेर तल्लो indent level मा लैजानुहोस्">Descend indent →</button><button type="button" data-cob-tool="bullet-add">+ Bullet</button><button type="button" data-cob-tool="bullet-remove">− Bullet</button><button type="button" data-cob-tool="subbullet-add">+ Subbullet</button><button type="button" data-cob-tool="subbullet-remove">− Subbullet</button></div><label class="cob-size-control" for="cobFontSize"><span>Text size</span><output id="cobFontSizeValue">13 pt</output><input id="cobFontSize" type="range" min="9" max="24" step="0.5" value="13"></label><p class="cob-tools-status" id="cobToolsStatus" aria-live="polite"></p></aside><div class="cob-draft-wrap" id="cobDraftWrap"><div class="cob-draft" id="cobDraft" contenteditable="true" spellcheck="true" data-cob-font-size="13"></div></div></div></section>'),
+            '<section class="cob-modal" role="dialog" aria-modal="true" aria-labelledby="cobTitle"><header class="cob-head"><h2 id="cobTitle">नेपाली अदालती आदेश/फैसला</h2><div class="cob-import-actions"><button type="button" id="cobBahas" class="cob-btn cob-bahas-link" aria-haspopup="dialog">⚖ बहससहित</button><select id="cobJurisdiction" class="cob-btn" aria-label="क्षेत्राधिकारसहित"><option value="">क्षेत्राधिकारसहित</option><option value=":none">None</option></select><button type="button" id="cobAdesh" class="cob-btn cob-adesh-link" aria-haspopup="dialog">📄 आदेशसहित</button><a id="cobAddFiles" class="cob-btn" href="https://github.com/ShivaPrasadAcharya/readymadeorders2/upload/main" target="_blank" rel="noopener noreferrer">Add files</a></div><button class="cob-close" type="button" aria-label="बन्द गर्नुहोस्">×</button></header><div class="cob-body"><div class="cob-controls"><div class="cob-field"><label for="cobType">कागजातको प्रकार</label><select id="cobType"><option>आदेश</option><option>अन्तिम आदेश</option><option>फैसला</option><option>डिसमिस फैसला</option><option>कसूर ठहर</option><option>कसूर_सजाय</option></select></div><div class="cob-field"><label for="cobVersusLayout">विरुद्ध खण्ड</label><select id="cobVersusLayout"><option value="leader">ट्याब लिडरसहित</option><option value="stacked">ट्याब लिडरबिना</option></select></div><div class="cob-field"><label for="cobJudge">श्रीमान्</label><select id="cobJudge"></select></div><div class="cob-field cob-wide"><label for="cobPartyStatus">पक्षहरूको हैसियत</label><div class="cob-party-control"><select id="cobPartyStatus"><option value="वादी|प्रतिवादी">वादी, प्रतिवादी</option><option value="निवेदक|विपक्षी">निवेदक, विपक्षी</option><option value="पुनरावेदक|प्रत्यर्थी">पुनरावेदक, प्रत्यर्थी</option><option value="निवेदक/वादी|विपक्षी/प्रतिवादी">निवेदक/वादी, विपक्षी/प्रतिवादी</option><option value="निवेदक/प्रतिवादी|विपक्षी/वादी">निवेदक/प्रतिवादी, विपक्षी/वादी</option><option value="निवेदक/वादी|विपक्षी">निवेदक/वादी, विपक्षी</option><option value="निवेदक/प्रतिवादी|विपक्षी">निवेदक/प्रतिवादी, विपक्षी</option><option value="निवेदक|विपक्षी/वादी">निवेदक, विपक्षी/वादी</option><option value="निवेदक|विपक्षी/प्रतिवादी">निवेदक, विपक्षी/प्रतिवादी</option><option value="पुनरावेदक/वादी|प्रत्यर्थी/प्रतिवादी">पुनरावेदक/वादी, प्रत्यर्थी/प्रतिवादी</option><option value="पुनरावेदक/प्रतिवादी|प्रत्यर्थी/वादी">पुनरावेदक/प्रतिवादी, प्रत्यर्थी/वादी</option></select><button type="button" class="cob-reverse" id="cobReverse" data-active="0" aria-pressed="false"><span>Reverse</span><span class="cob-reverse-mark" id="cobReverseMark" aria-hidden="true">✕</span></button></div></div><div class="cob-summary" id="cobSummary" aria-label="मुद्दाको स्वतः प्राप्त विवरण"></div><div class="cob-field cob-wide"><label for="cobRemarks">कैफियत</label><textarea id="cobRemarks" placeholder="आदेश वा फैसलाको व्यहोरा यहाँ लेख्नुहोस्"></textarea></div></div><p class="cob-note">मुद्दाको विवरण source row बाट स्वतः लिइन्छ। कैफियत मात्र सम्पादनयोग्य content field हो।</p><div class="cob-actions"><button type="button" class="cob-btn cob-primary" id="cobGenerate">मस्यौदा तयार गर्नुहोस्</button><button type="button" class="cob-btn" id="cobTools">Tools</button><button type="button" class="cob-btn" id="cobSave">सुरक्षित गर्नुहोस्</button><button type="button" class="cob-btn" id="cobCopy">Copy</button><button type="button" class="cob-btn" id="cobDocx">Download .docx</button><button type="button" class="cob-btn" id="cobPrint">Print</button><span class="cob-save-status" id="cobSaveStatus" role="status" aria-live="polite"></span></div><aside class="cob-tools-panel" id="cobToolsPanel" aria-label="Preview formatting tools" hidden><div class="cob-tools-head"><strong>Preview Tools</strong><button type="button" class="cob-tools-close" aria-label="Tools बन्द गर्नुहोस्">×</button></div><p class="cob-tools-help">Cursor राख्नुहोस् वा line/paragraph छान्नुहोस्। Ascend/Descend ले bullet नहटाई indent मात्र बदल्छ।</p><div class="cob-tools-grid"><button type="button" data-cob-tool="tab-remove" title="Tab घटाई माथिल्लो indent level मा लैजानुहोस्">← Ascend indent</button><button type="button" data-cob-tool="tab-add" title="Tab थपेर तल्लो indent level मा लैजानुहोस्">Descend indent →</button><button type="button" data-cob-tool="bullet-add">+ Bullet</button><button type="button" data-cob-tool="bullet-remove">− Bullet</button><button type="button" data-cob-tool="subbullet-add">+ Subbullet</button><button type="button" data-cob-tool="subbullet-remove">− Subbullet</button></div><label class="cob-size-control" for="cobFontSize"><span>Text size</span><output id="cobFontSizeValue">13 pt</output><input id="cobFontSize" type="range" min="9" max="24" step="0.5" value="13"></label><p class="cob-tools-status" id="cobToolsStatus" aria-live="polite"></p></aside><div class="cob-draft-wrap" id="cobDraftWrap"><div class="cob-draft" id="cobDraft" contenteditable="true" spellcheck="true" data-cob-font-size="13"></div></div></div></section>'),
           document.body.appendChild(b));
         const w = b.querySelector("#cobDraft"),
           h = b.querySelector("#cobRemarks"),
@@ -236,10 +236,16 @@
           const body = w.querySelector("[data-cob-main-body='1']");
           const name = jurisdictionSelect.value;
           jurisdictionSelect.selectedIndex = 0;
+          if (body && name === ":none") {
+            const paragraphs = body.querySelectorAll("[data-cob-jurisdiction]");
+            paragraphs.forEach(p => p.remove());
+            if (paragraphs.length) w.dispatchEvent(new Event("input", { bubbles: true }));
+            return;
+          }
           if (!body || !Object.hasOwn(jurisdictionTexts, name)) return;
           const template = document.createElement("template");
           template.innerHTML = V(jurisdictionTexts[name], {
-            firstLine: ["फैसला", "कसूर ठहर", "कसूर_सजाय"].includes(g.value)
+            firstLine: ["फैसला", "डिसमिस फैसला", "कसूर ठहर", "कसूर_सजाय"].includes(g.value)
           });
           const paragraph = template.content.firstElementChild;
           paragraph.dataset.cobJurisdiction = name;
@@ -305,7 +311,7 @@
           text.replace(/\r/g, "").split(/\n\s*\n/).filter(part => part.trim()).forEach(function (part, index) {
             const template = document.createElement("template");
             template.innerHTML = V(part.replace(/\s*\n\s*/g, " ").trim(), {
-              firstLine: ["फैसला", "कसूर ठहर", "कसूर_सजाय"].includes(g.value)
+              firstLine: ["फैसला", "डिसमिस फैसला", "कसूर ठहर", "कसूर_सजाय"].includes(g.value)
             });
             const paragraph = template.content.firstElementChild;
             paragraph.dataset.cobBahas = "1";
@@ -508,7 +514,7 @@
           const paragraphs = previewEnhancer ? previewEnhancer.orderParagraphs(orderText, preserveFormatting) : orderText.replace(/\r/g, "").split(/\n+/).filter(part => part.trim()).map(part => { const p = document.createElement("p"); p.textContent = part.trim(); return p; });
           paragraphs.forEach((source, index) => {
             const template = document.createElement("template");
-            template.innerHTML = V("", {firstLine: ["फैसला", "कसूर ठहर", "कसूर_सजाय"].includes(g.value)});
+            template.innerHTML = V("", {firstLine: ["फैसला", "डिसमिस फैसला", "कसूर ठहर", "कसूर_सजाय"].includes(g.value)});
             const paragraph = template.content.firstElementChild;
             paragraph.replaceChildren(...Array.from(source.childNodes));
             if (source.getAttribute("style")) paragraph.style.cssText += ";" + source.style.cssText;
@@ -1393,6 +1399,16 @@
               .forEach(function (e) {
                 e.remove();
               }),
+            t.content.querySelectorAll("p.cob-title").forEach(title => {
+              if (title.textContent.trim() === "कसूर_सजाय") {
+                const text = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+                const first = text.nextNode();
+                if (first) {
+                  first.nodeValue = "फैसला";
+                  while (text.nextNode()) text.currentNode.nodeValue = "";
+                }
+              }
+            }),
             t.content.querySelectorAll("*").forEach(function (e) {
               Array.from(e.attributes).forEach(function (t) {
                 (/^on/i.test(t.name) ||
@@ -1471,7 +1487,7 @@
             o = f(a.caseNo),
             c = settings.documentType || "आदेश",
             isCrimeSentence = "कसूर_सजाय" === c,
-            i = "फैसला" === c || "कसूर ठहर" === c || isCrimeSentence,
+            i = "डिसमिस फैसला" === c || "फैसला" === c || "कसूर ठहर" === c || isCrimeSentence,
             l = d(t.causeDate),
             u = o ? "निवेदन नम्बर-" : "मुद्दा नम्बर-",
             h = settings.judge || t.selectedJudge || "शिवप्रसाद आचार्य",
@@ -1528,7 +1544,7 @@
               align: "center",
               bold: !0,
             })),
-            (A += V(c, {
+            (A += V(isCrimeSentence ? "फैसला" : c, {
               align: "center",
               bold: !0,
               underline: !0,
@@ -1826,7 +1842,7 @@
             first = Math.round(parseFloat(style.textIndent) * 15 || 0),
             pageLayout = layout,
             geometry = pageLayout && window.COBPreviewEnhancements.pageGeometry(pageLayout),
-            textWidth = geometry ? geometry.width - geometry.left - geometry.right : (["फैसला","कसूर ठहर","कसूर_सजाय"].includes(g.value) ? 9224 : 9638),
+            textWidth = geometry ? geometry.width - geometry.left - geometry.right : (["फैसला","डिसमिस फैसला","कसूर ठहर","कसूर_सजाय"].includes(g.value) ? 9224 : 9638),
             customTabs = String(element.dataset.peTabs || "").split(",").map(Number).filter(function (n) { return n > 0 && n <= 720; }),
             tabs = customTabs.length ? '<w:tabs>' + customTabs.map(function (n) { return '<w:tab w:val="left" w:pos="' + Math.round(n * 20) + '"/>'; }).join("") + '</w:tabs>' : element.dataset.cobList === "number" ? '<w:tabs><w:tab w:val="left" w:pos="' + left + '"/></w:tabs>' : element.querySelector(".cob-party-leader,.cob-iti-leader") ? '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="' + textWidth + '"/></w:tabs>' : "";
           const before = Math.max(0, Math.round(parseFloat(style.marginTop) * 15 || 0)),
@@ -1877,10 +1893,10 @@
           draft:w, panel:toolsPanel, backdrop:b, sanitize:ee, getState:draftState,
           rememberRange:rememberDraftRange, showTools:function () {setToolsOpen(true);},
           save:function () {N.click();}, continueNumbering:continuePreviousNumbering,
-          defaultLayout:function () {return ["फैसला","कसूर ठहर","कसूर_सजाय"].includes(g.value) ? {paper:"A4",orientation:"portrait",top:22.225,right:14.2875,bottom:19.05,left:27} : {paper:"A4",orientation:"portrait",top:20,right:20,bottom:20,left:27};},
+          defaultLayout:function () {return ["फैसला","डिसमिस फैसला","कसूर ठहर","कसूर_सजाय"].includes(g.value) ? {paper:"A4",orientation:"portrait",top:22.225,right:14.2875,bottom:19.05,left:27} : {paper:"A4",orientation:"portrait",top:20,right:20,bottom:20,left:27};},
           restoreState:function (state) {
             if (!state || typeof state.draftHtml !== "string") return;
-            if (["आदेश","अन्तिम आदेश","फैसला","कसूर ठहर","कसूर_सजाय"].includes(state.documentType)) g.value = state.documentType;
+            if (["आदेश","अन्तिम आदेश","फैसला","डिसमिस फैसला","कसूर ठहर","कसूर_सजाय"].includes(state.documentType)) g.value = state.documentType;
             if (Array.from(v.options).some(function (o) {return o.value === state.partyStatus;})) v.value = state.partyStatus;
             if (["leader","stacked"].includes(state.versusLayout)) versusSelect.value = state.versusLayout;
             j = ["none","partial","full"].includes(state.reverseMode) ? state.reverseMode : "none";
@@ -1972,7 +1988,7 @@
             for (const row of orderRows) {
               const saved = readSaved(row) || {};
               const layout = saved.previewLayout || null;
-              const section = documentSectionXml(["फैसला","कसूर ठहर","कसूर_सजाय"].includes(saved.documentType),layout);
+              const section = documentSectionXml(["फैसला","डिसमिस फैसला","कसूर ठहर","कसूर_सजाय"].includes(saved.documentType),layout);
               const sameLayout = section === lastSection;
               if (lastSection && !sameLayout) body += "<w:p><w:pPr>" + lastSection + "</w:pPr></w:p>";
               body += '<w:p><w:pPr><w:pStyle w:val="Heading1"/><w:keepNext/>' +
@@ -2067,7 +2083,7 @@
             if (!T) return;
             r(w.innerText || w.textContent) || oe(false);
             const body = draftDocxBlocks(w).map(block => block.wordXml).join("");
-            const section = documentSectionXml(["फैसला","कसूर ठहर","कसूर_सजाय"].includes(g.value));
+            const section = documentSectionXml(["फैसला","डिसमिस फैसला","कसूर ठहर","कसूर_सजाय"].includes(g.value));
             downloadWord(body, section, Math.round(2 * Number(w.dataset.cobFontSize || 13)), orderDownloadName(T));
             te(b.querySelector("#cobDocx"), "Downloaded", true);
           }),
@@ -2226,7 +2242,7 @@
                             n && "object" == typeof n)
                           ) {
                             if (
-                              (["आदेश", "अन्तिम आदेश", "फैसला", "कसूर ठहर", "कसूर_सजाय"].includes(
+                              (["आदेश", "अन्तिम आदेश", "फैसला", "डिसमिस फैसला", "कसूर ठहर", "कसूर_सजाय"].includes(
                                 n.documentType,
                               ) && (g.value = n.documentType),
                               n.judge)

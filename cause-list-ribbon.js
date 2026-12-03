@@ -307,12 +307,6 @@
     window.CauseListSearchHistory = {read:readSearchHistory, save:saveSearchQuery, attach:attachSearchHistory};
   }
   if (window.CauseListPersistentRibbon) return;
-  const CACHE_KEY = "cause-list-auto-files-v1";
-  const FALLBACK_FILES = ["index20830212.html", "index20830415.html"];
-  const MONTH_NAMES = [
-    "वैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज",
-    "कात्तिक", "मंसिर", "पुस", "माघ", "फागुन", "चैत",
-  ];
   function nepali(value) {
     return String(value).replace(/\d/g, (digit) => "०१२३४५६७८९"[Number(digit)]);
   }
@@ -324,44 +318,8 @@
     const key = match[1], month = Number(key.slice(4, 6)), day = Number(key.slice(6));
     if (month < 1 || month > 12 || day < 1 || day > 32) return null;
     return {
-      key: key,
-      month: key.slice(0, 6),
-      href: "index" + key + ".html",
       label: nepali(key.slice(0, 4) + "।" + key.slice(4, 6) + "।" + key.slice(6)),
     };
-  }
-  function cachedFiles() {
-    try {
-      const value = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]");
-      return Array.isArray(value) ? value : [];
-    } catch (error) {
-      return [];
-    }
-  }
-  async function manifestFiles() {
-    if (!/^https?:$/.test(location.protocol)) return [];
-    try {
-      const url = new URL("cause-list-files.js", new URL(".", location.href));
-      url.searchParams.set("v", String(Date.now()));
-      const response = await fetch(url, { cache: "no-store" });
-      const value = await response.json();
-      return response.ok && Array.isArray(value) ? value : [];
-    } catch (error) {
-      return [];
-    }
-  }
-  function uniquePages(values) {
-    const pages = new Map();
-    values.forEach((value) => {
-      const page = parsePage(value && value.href ? value.href : value);
-      if (page) pages.set(page.key, page);
-    });
-    return Array.from(pages.values()).sort((a, b) => a.key.localeCompare(b.key));
-  }
-  function monthLabel(key) {
-    const number = Number(key.slice(4, 6));
-    return nepali(key.slice(0, 4) + "।" + key.slice(4, 6)) +
-      (MONTH_NAMES[number - 1] ? " — " + MONTH_NAMES[number - 1] : "");
   }
   function isEmbeddedUnderRibbonPage() {
     if (window.self === window.top) return false;
@@ -390,18 +348,13 @@
       '<label class="cpr-check" title="Attachment content मा smart search"><input type="checkbox" name="smart"><span>Smart</span></label>' +
       '<label class="cpr-check cpr-filter-check" hidden title="मिलेका table rows मात्र देखाउनुहोस्"><input type="checkbox" name="matched-rows" disabled><span>Matched rows</span></label></span>' +
       '<button type="submit">खोज्नुहोस्</button><span class="cpr-search-status" role="status" aria-live="polite"></span></form>' +
-      '<div class="cpr-nav"><label for="cprMonth">महिना</label><select id="cprMonth"><option value="">खोजिँदैछ…</option></select>' +
-      '<label for="cprDate">मिति</label><select id="cprDate" disabled><option value="">पहिला महिना रोज्नुहोस्</option></select></div>' +
-      '<a class="cpr-link" href="index.html" title="मुख्य पृष्ठ">⌂ Main</a>' +
-      '<a class="cpr-link" href="README.html" title="प्रयोग विधि">ⓘ Help</a>' +
-      '<a class="cpr-link" href="https://shivaprasadacharya.github.io/adeshkdc/orders.html?normalizer=1&amp;smart=0&amp;highlight=1" target="_blank" rel="noopener noreferrer" title="आदेश सम्पादन site खोल्नुहोस्">⚖ आदेश सम्पादन</a>' +
       '<a class="cpr-link" href="https://send-anywhere.com/" target="_blank" rel="noopener noreferrer" title="फाइल आदानप्रदान (Send Anywhere)" aria-label="फाइल आदानप्रदान (Send Anywhere)">⇄ Send Anywhere</a>' +
       '<a class="cpr-link" href="https://github.com/ShivaPrasadAcharya/readymadeorders2/upload/main" target="_blank" rel="noopener noreferrer" title="GitHub मा फाइल अपलोड गर्नुहोस्">＋ Add files</a>' +
       '<span class="cpr-current" aria-label="हालको पृष्ठ"></span></div>';
     document.body.insertBefore(nav, document.body.firstChild);
     return nav;
   }
-  function initializeRibbon(nav, pages) {
+  function initializeRibbon(nav) {
     if (!nav) return;
     const form = nav.querySelector(".cpr-search"),
       search = form.querySelector('input[type="search"]'),
@@ -410,8 +363,6 @@
       filterRows = form.querySelector('[name="matched-rows"]'),
       filterLabel = filterRows.closest("label"),
       searchStatus = form.querySelector(".cpr-search-status"),
-      monthSelect = nav.querySelector("#cprMonth"),
-      dateSelect = nav.querySelector("#cprDate"),
       current = parsePage(location.pathname),
       params = new URLSearchParams(location.search);
     const searchHistory = window.CauseListSearchHistory.attach(search, "cprSearchHistory");
@@ -469,42 +420,11 @@
       }
     });
     if (search.value && !smart.checked) activeSearch.search(search.value, normalizer.checked, {scroll:false});
-    const months = Array.from(new Set(pages.map((page) => page.month))).sort();
-    monthSelect.replaceChildren(new Option("महिना रोज्नुहोस्", ""));
-    if (months.length) monthSelect.add(new Option("ALL — सबै उपलब्ध मिति", "all"));
-    months.forEach((month) => monthSelect.add(new Option(monthLabel(month), month)));
-    monthSelect.disabled = !months.length;
-    function updateDates() {
-      const month = monthSelect.value;
-      dateSelect.replaceChildren(new Option(month ? "मिति रोज्नुहोस्" : "पहिला महिना रोज्नुहोस्", ""));
-      if (month) {
-        const monthPages = month === "all" ? pages : pages.filter((page) => page.month === month);
-        const fileList = monthPages.map((page) => page.href).join(",");
-        const allLabel = month === "all" ? "ALL — सबै उपलब्ध पेशी सूची" : "ALL — सबै मिति";
-        dateSelect.add(new Option(allLabel, "month.html?month=" + month + "&files=" + encodeURIComponent(fileList)));
-        monthPages.forEach((page) => dateSelect.add(new Option(page.label, page.href)));
-      }
-      dateSelect.disabled = !month;
-    }
-    monthSelect.addEventListener("change", () => {
-      updateDates();
-      if (monthSelect.value === "all" && dateSelect.options[1]) location.href = dateSelect.options[1].value;
-    });
-    dateSelect.addEventListener("change", () => {
-      if (dateSelect.value) location.href = dateSelect.value;
-    });
-    const requestedMonth = current ? current.month : String(params.get("month") || "").toLowerCase();
-    if (requestedMonth === "all" || months.includes(requestedMonth)) {
-      monthSelect.value = requestedMonth;
-      updateDates();
-      if (current) dateSelect.value = current.href;
-    }
   }
-  async function init() {
+  function init() {
     const nav = createRibbon();
     if (!nav) return;
-    const pages = uniquePages([...FALLBACK_FILES, ...cachedFiles(), ...await manifestFiles()]);
-    initializeRibbon(nav, pages);
+    initializeRibbon(nav);
   }
   window.CauseListPersistentRibbon = { init: init };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
